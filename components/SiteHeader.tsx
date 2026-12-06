@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const navigation = [
+  { href: "/learn", label: "Practice & Learn" },
   { href: "/demos", label: "Demos" },
   { href: "/resources", label: "Resources" },
   { href: "/demo", label: "How It Works" },
@@ -38,11 +39,11 @@ export default function SiteHeader() {
 
   return (
     <header className="relative z-50 border-b border-white/10 bg-[#080b0d] text-white">
-      <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+      <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-6 px-5 sm:px-6 xl:px-8">
         <Link
           href="/"
           onClick={closeMenu}
-          className="group inline-flex items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
+          className="group inline-flex shrink-0 items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
           aria-label="FreightIQ home"
         >
           <Image
@@ -58,9 +59,9 @@ export default function SiteHeader() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-8 lg:flex">
+        <div className="hidden shrink-0 items-center gap-5 min-[1100px]:flex xl:gap-8">
           <nav aria-label="Primary navigation">
-            <ul className="flex items-center gap-7 text-sm font-medium text-stone-300">
+            <ul className="flex items-center gap-3 whitespace-nowrap text-sm xl:gap-6 font-medium text-stone-300">
               {navigation.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -76,7 +77,7 @@ export default function SiteHeader() {
 
           <Link
             href="/early-access"
-            className="sunrise-button rounded-full px-5 py-3 text-sm font-semibold text-[#120b06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
+            className="sunrise-button whitespace-nowrap rounded-full px-4 py-3 xl:px-5 text-sm font-semibold text-[#120b06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
           >
             Request Early Access
           </Link>
@@ -84,7 +85,7 @@ export default function SiteHeader() {
 
         <button
           type="button"
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:border-amber-400/50 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400 lg:hidden"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:border-amber-400/50 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400 min-[1100px]:hidden"
           aria-expanded={isMenuOpen}
           aria-controls="mobile-navigation"
           aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -113,7 +114,7 @@ export default function SiteHeader() {
 
       <div
         id="mobile-navigation"
-        className={`border-t border-white/10 bg-[#0b0f12] lg:hidden ${
+        className={`border-t border-white/10 bg-[#0b0f12] min-[1100px]:hidden ${
           isMenuOpen ? "block" : "hidden"
         }`}
       >
