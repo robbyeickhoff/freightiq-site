@@ -1,0 +1,65 @@
+@media (max-width: 760px) {
+  #manifest-walkthrough { font-size: 17px; line-height: 22px; }
+}
+
+.manifest-walkthrough { scroll-margin-top: 12px; }
+
+.manifest-walkthrough .portrait-walkthrough {
+  max-width: 560px;
+  padding: 16px 12px 10px;
+  border: 1px solid #b9cee0;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 82% 105%, #5a82dd 0%, transparent 62%),
+    radial-gradient(ellipse at 12% 110%, #58b8ef 0%, transparent 70%),
+    linear-gradient(155deg, #d7eafa, #f4f9fb 54%, #c8d9fa);
+}
+
+.manifest-walkthrough .portrait-screen {
+  --portrait-chrome: 178px;
+  width: min(100%, 410px, calc((100svh - var(--portrait-chrome)) * 780 / 1695));
+  aspect-ratio: 780 / 1695;
+  border-radius: clamp(24px, 7vw, 38px);
+  box-shadow:
+    0 0 0 5px #060709,
+    0 0 0 7px #454951,
+    5px 12px 20px 5px #17304b5c;
+}
+
+.manifest-walkthrough :is([data-prompt-placement="top"], [data-prompt-placement="bottom"]) .portrait-screen {
+  --portrait-chrome: 246px;
+}
+
+.manifest-walkthrough .portrait-walkthrough > .portrait-instruction {
+  position: static;
+  width: fit-content;
+  max-width: min(100%, 410px);
+  transform: none;
+  margin: 0 auto 14px;
+  text-align: center;
+}
+
+.manifest-walkthrough .portrait-screen + .portrait-instruction { margin: 14px auto 0; }
+.manifest-walkthrough .portrait-walkthrough > .portrait-instruction::after { display: none; }
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .manifest-walkthrough .portrait-screen { width: min(100%, 280px); }
+}
+
+.manifest-walkthrough .portrait-walkthrough .portrait-instruction {
+  background: #ffd27a;
+  border-color: #e9b85f;
+  color: #15120d;
+}
+
+.manifest-walkthrough .portrait-instruction[data-side]::after {
+  background: #ffd27a;
+  border-color: #e9b85f;
+}
+
+.manifest-walkthrough .portrait-controls {
+  margin-top: 14px;
+  color: #182d48;
+}
+
+.manifest-walkthrough .portrait-status { color: #182d48; }

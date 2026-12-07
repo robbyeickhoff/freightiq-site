@@ -1,8 +1,5 @@
 (() => {
-  const player = document.querySelector('.portrait-walkthrough');
-  if (!player) return;
-
-  const steps = [
+  const createStopSteps = [
     [1, 'Tap the search bar. We’ll enter 955 3rd Ave for you.', 'Search bar', [2, 6, 96, 6]],
     [2, 'Tap 955 3rd Ave in the search results.', '955 3rd Ave', [2, 27, 96, 8]],
     [3, 'Tap Create Stop for the address you found.', 'Create Stop', [8, 64, 84, 6], 52],
@@ -19,120 +16,134 @@
     [11, 'The next driver might be you. Saving Core Intel helps whoever comes next know what fits, where to unload, and whether to back in.'],
   ];
 
-  const mobile = matchMedia('(max-width: 760px)');
-  const stage = player.querySelector('.portrait-screen');
-  const status = player.querySelector('.portrait-status');
-  let screen = stage.querySelector('img');
-  const target = player.querySelector('.portrait-target');
-  const instruction = player.querySelector('.portrait-instruction');
-  const progress = player.querySelector('[data-progress]');
-  const back = player.querySelector('[data-back]');
-  const next = player.querySelector('[data-next]');
-  let index = 0;
+  function startPlayer(player) {
+    const lesson = player.querySelector('[data-portrait-lesson]');
+    const steps = lesson ? JSON.parse(lesson.textContent) : createStopSteps;
+    const mobile = matchMedia('(max-width: 760px)');
+    const stage = player.querySelector('.portrait-screen');
+    const status = player.querySelector('.portrait-status');
+    let screen = stage.querySelector('img');
+    const target = player.querySelector('.portrait-target');
+    const instruction = player.querySelector('.portrait-instruction');
+    const progress = player.querySelector('[data-progress]');
+    const back = player.querySelector('[data-back]');
+    const next = player.querySelector('[data-next]');
+    let index = 0;
 
-  const imageUrl = (number) => '/learn/portrait/' + String(number).padStart(2, '0') + (number === 17 ? '.jpg' : '.webp');
+    const imageUrl = (number) => lesson
+      ? player.dataset.imageDirectory + String(number).padStart(2, '0') + '.webp'
+      : '/learn/portrait/' + String(number).padStart(2, '0') + (number === 17 ? '.jpg' : '.webp');
 
-  const images = new Map();
-  let request = 0;
+    const images = new Map();
+    let request = 0;
 
-  function requestImage(url) {
-    return new Promise((resolve, reject) => {
-      const image = new Image();
-      image.onload = () => resolve(image);
-      image.onerror = () => reject(new Error('Could not load walkthrough screenshot'));
-      image.src = url;
-    });
-  }
-
-  function loadImage(number) {
-    if (!images.has(number)) {
-      const url = imageUrl(number);
-      const load = requestImage(url)
-        .catch(() => requestImage(url + '?retry=' + Date.now()))
-        .catch(error => {
-          images.delete(number);
-          throw error;
-        });
-      images.set(number, load);
+    function requestImage(url) {
+      return new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error('Could not load walkthrough screenshot'));
+        image.src = url;
+      });
     }
-    return images.get(number);
-  }
 
-  function placeInstruction(bounds, calloutTop) {
-    const [left, top, width, height] = bounds;
-    const above = calloutTop !== undefined || (top >= 38 && top + height > 54);
-    const center = left + width / 2;
-    const align = Math.min(85, Math.max(15, center));
-    // Center the box in the screenshot while pointing to off-center controls.
-    instruction.style.setProperty('--callout-x', align + '%');
-    instruction.style.setProperty('--callout-align', align + '%');
-    instruction.style.setProperty('--callout-y', above
-      ? 'calc(' + (calloutTop ?? top) + '% - 7px)'
-      : 'calc(' + (top + height) + '% + 7px)');
-    instruction.dataset.side = above ? 'above' : 'below';
-  }
-
-  async function render(step) {
-    const current = ++request;
-    player.hidden = !mobile.matches;
-    if (player.hidden) return;
-    const [number, prompt, label, bounds, calloutTop] = steps[step];
-    stage.setAttribute('aria-busy', 'true');
-    status.hidden = true;
-    let image;
-    try {
-      image = await loadImage(number);
-    } catch {
-      if (current === request) {
-        stage.setAttribute('aria-busy', 'false');
-        status.textContent = 'This step couldn’t load. Tap Next to try again.';
-        status.hidden = false;
+    function loadImage(number) {
+      if (!images.has(number)) {
+        const url = imageUrl(number);
+        const load = requestImage(url)
+          .catch(() => requestImage(url + '?retry=' + Date.now()))
+          .catch(error => {
+            images.delete(number);
+            throw error;
+          });
+        images.set(number, load);
       }
-      return;
+      return images.get(number);
     }
-    if (current !== request) return;
 
-    const tappedHotspot = document.activeElement === target;
-    index = step;
-    image.alt = 'FreightIQ walkthrough, step ' + (index + 1);
-    if (image !== screen) screen.replaceWith(image);
-    screen = image;
-    instruction.textContent = prompt;
-    instruction.hidden = false;
-    progress.textContent = (index + 1) + ' of ' + steps.length;
-    back.disabled = index === 0;
-    const complete = index === steps.length - 1;
-    next.textContent = complete ? 'Replay lesson' : 'Next';
-    next.classList.toggle('portrait-replay', complete);
-    target.hidden = !bounds;
-    if (bounds) {
-      const [left, top, width, height] = bounds.map(value => value + '%');
-      Object.assign(target.style, { left, top, width, height });
-      target.setAttribute('aria-label', label);
-      placeInstruction(bounds, calloutTop);
-    } else {
-      delete instruction.dataset.side;
-      instruction.style.setProperty('--callout-x', '50%');
-      instruction.style.setProperty('--callout-align', '50%');
-      instruction.style.setProperty('--callout-y', '5%');
+    function placeInstruction(bounds, calloutTop) {
+      const [left, top, width, height] = bounds;
+      const above = calloutTop !== undefined || (top >= 38 && top + height > 54);
+      const center = left + width / 2;
+      const align = Math.min(85, Math.max(15, center));
+      // Center the box in the screenshot while pointing to off-center controls.
+      instruction.style.setProperty('--callout-x', align + '%');
+      instruction.style.setProperty('--callout-align', align + '%');
+      instruction.style.setProperty('--callout-y', above
+        ? 'calc(' + (calloutTop ?? top) + '% - 7px)'
+        : 'calc(' + (top + height) + '% + 7px)');
+      instruction.dataset.side = above ? 'above' : 'below';
     }
-    stage.setAttribute('aria-busy', 'false');
-    if (tappedHotspot && complete) next.focus({ preventScroll: true });
 
-    const upcoming = steps[index + 1];
-    if (upcoming) loadImage(upcoming[0]).catch(() => {});
+    async function render(step) {
+      const current = ++request;
+      player.hidden = !mobile.matches;
+      if (player.hidden) return;
+      const [number, prompt, label, bounds, calloutTop, placement] = steps[step];
+      stage.setAttribute('aria-busy', 'true');
+      status.hidden = true;
+      let image;
+      try {
+        image = await loadImage(number);
+      } catch {
+        if (current === request) {
+          stage.setAttribute('aria-busy', 'false');
+          status.textContent = 'This step couldn’t load. Tap Next to try again.';
+          status.hidden = false;
+        }
+        return;
+      }
+      if (current !== request) return;
+
+      const tappedHotspot = document.activeElement === target;
+      index = step;
+      image.alt = 'FreightIQ walkthrough, step ' + (index + 1);
+      if (image !== screen) screen.replaceWith(image);
+      screen = image;
+      instruction.textContent = prompt;
+      instruction.hidden = false;
+      progress.textContent = (index + 1) + ' of ' + steps.length;
+      back.disabled = index === 0;
+      const complete = index === steps.length - 1;
+      next.textContent = complete ? 'Replay lesson' : 'Next';
+      next.classList.toggle('portrait-replay', complete);
+      target.hidden = !bounds;
+      if (bounds) {
+        const [left, top, width, height] = bounds.map(value => value + '%');
+        Object.assign(target.style, { left, top, width, height });
+        target.setAttribute('aria-label', label);
+        placeInstruction(bounds, calloutTop);
+      } else {
+        delete instruction.dataset.side;
+        instruction.style.setProperty('--callout-x', '50%');
+        instruction.style.setProperty('--callout-align', '50%');
+        instruction.style.setProperty('--callout-y', '5%');
+      }
+      if (lesson) {
+        player.dataset.promptPlacement = placement ?? 'overlay';
+        if (placement === 'top') stage.before(instruction);
+        else if (placement === 'bottom') stage.after(instruction);
+        else stage.append(instruction);
+      }
+      stage.setAttribute('aria-busy', 'false');
+      if (tappedHotspot && complete) next.focus({ preventScroll: true });
+
+      const upcoming = steps[index + 1];
+      if (upcoming) loadImage(upcoming[0]).catch(() => {});
+    }
+
+    let retryStep = 0;
+    function move(step) {
+      if (stage.getAttribute('aria-busy') === 'true') return;
+      retryStep = step;
+      render(step);
+    }
+
+    back.addEventListener('click', () => move(Math.max(0, index - 1)));
+    next.addEventListener('click', () => move(status.hidden ? (index + 1) % steps.length : retryStep));
+    target.addEventListener('click', () => move(index + 1));
+    mobile.addEventListener('change', () => render(index));
+    render(index);
   }
 
-  let retryStep = 0;
-  function move(step) {
-    if (stage.getAttribute('aria-busy') === 'true') return;
-    retryStep = step;
-    render(step);
-  }
-
-  back.addEventListener('click', () => move(Math.max(0, index - 1)));
-  next.addEventListener('click', () => move(status.hidden ? (index + 1) % steps.length : retryStep));
-  target.addEventListener('click', () => move(index + 1));
-  mobile.addEventListener('change', () => render(index));
-  render(index);
+  document.querySelectorAll('.portrait-walkthrough').forEach(startPlayer);
 })();
