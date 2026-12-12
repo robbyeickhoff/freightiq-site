@@ -39,7 +39,8 @@ const sectionLinks = [
 const useCases = [
   "Create, authenticate, and maintain accounts",
   "Provide and update driver profiles",
-  "Display maps and return place-search results",
+  "Find addresses, display maps, plan routes, and provide turn-by-turn directions",
+  "Read delivery manifests you choose to import and prepare stops for your review",
   "Store, organize, and display stop intelligence",
   "Associate contributions and votes with the appropriate accounts",
   "Process Early Access and Founding Drivers Program requests",
@@ -61,7 +62,8 @@ const serviceProviders = [
     name: "Supabase",
     purpose: "authentication, database services, file storage, and server functions",
   },
-  { name: "Mapbox", purpose: "place search and proximity results" },
+  { name: "Mapbox", purpose: "address lookup, nearby search, maps, routing, and navigation" },
+  { name: "OpenAI", purpose: "reading manifest images and assisting with optional route sequencing" },
   { name: "Apple Maps or Google Maps", purpose: "map display and interactions" },
   {
     name: "Resend",
@@ -139,7 +141,7 @@ export default function PrivacyPolicyPage() {
                   <dt className="text-xs uppercase tracking-[0.14em] text-stone-500">
                     Last updated
                   </dt>
-                  <dd className="mt-1.5 text-sm font-semibold text-stone-100">October 5, 2026</dd>
+                  <dd className="mt-1.5 text-sm font-semibold text-stone-100">December 12, 2026</dd>
                 </div>
               </dl>
             </div>
@@ -162,20 +164,19 @@ export default function PrivacyPolicyPage() {
                 </p>
                 <p className="mt-2 text-sm leading-6 text-stone-400">
                   FreightIQ collects information needed to operate accounts, driver profiles, shared
-                  stop intelligence, Operations updates, map features, Early Access requests, and
-                  support communications.
+                  stop intelligence, Operations updates, maps, navigation, Early Access requests,
+                  and support communications. Optional manifest imports send the pages you choose
+                  to OpenAI for processing.
                 </p>
               </article>
               <article className="rounded-[1.35rem] border border-white/10 bg-white/[0.035] p-5">
                 <p className="text-sm font-semibold text-white">
-                  Location for maps and optional alerts
+                  Location for maps, navigation, and alerts
                 </p>
                 <p className="mt-2 text-sm leading-6 text-stone-400">
                   FreightIQ uses foreground location to center the map, provide nearby search
-                  results, and identify a nearby Operations update while the app is open. When you
-                  enable Driving Alerts and grant permission, background location also supports
-                  nearby-condition notifications. FreightIQ does not intentionally maintain
-                  continuous server-side device-location history.
+                  results, and guide you along a route. With permission, active navigation and
+                  Driving Alerts can use location while the app is in the background.
                 </p>
               </article>
               <article className="rounded-[1.35rem] border border-orange-400/20 bg-orange-400/[0.07] p-5">
@@ -263,10 +264,14 @@ export default function PrivacyPolicyPage() {
                       server-side location trail.
                     </p>
                     <p className="mt-3">
-                      When you use map search, your search text and the current map-center
-                      coordinates—which may reflect your location—are sent to Mapbox to provide
-                      nearby results. Apple or Google may also process map interactions through
-                      their mapping services.
+                      Mapbox processes search text and map-center coordinates for nearby results.
+                      When you look up an address, including one from a manifest, FreightIQ may
+                      send Mapbox the street, city, state, and postal code to locate the stop.
+                      For routing and turn-by-turn guidance, Mapbox may process your current
+                      location, destination, stop coordinates, route progress, and navigation
+                      diagnostics. With permission, guidance can continue while the screen is
+                      locked or another app is open. Apple or Google may also process map
+                      interactions through their mapping services.
                     </p>
                     <p className="mt-3">
                       FreightIQ does not intentionally maintain continuous device-location history.
@@ -276,21 +281,51 @@ export default function PrivacyPolicyPage() {
                     <p className="mt-3">
                       When FreightIQ is open, the app may compare your current device location and
                       heading with active Operations update locations to ask whether a nearby
-                      condition is still present. The comparison occurs for the foreground feature;
-                      FreightIQ does not store your live position, heading, speed, route, or
-                      proximity history. Your Yes or No response and its time are stored with the
+                      condition is still present. This check does not save a history of your
+                      movements. FreightIQ stores your Yes or No response and its time with the
                       update.
                     </p>
                   </div>
 
                   <div>
                     <h3 className="text-lg font-semibold text-stone-950">
-                      Archived legacy stop photos
+                      Camera, photo library, and manifest imports
                     </h3>
                     <p className="mt-2">
-                      FreightIQ retains a limited number of stop photos submitted through an earlier
-                      product workflow. The current app does not display those archived files,
-                      accept new photo uploads, or request camera or photo-library access.
+                      If manifest import is available to your account, you can take a photo or
+                      choose images from your photo library or files. Your device may ask for
+                      camera or photo access. Only select pages you are authorized to share.
+                      The entire page may be visible during processing, including customer names,
+                      addresses, shipment details, and anything else in the image.
+                    </p>
+                    <p className="mt-3">
+                      When you ask FreightIQ to read a manifest, our server sends a prepared copy
+                      of each selected page to OpenAI to extract delivery details. You can review
+                      and correct the stops before adding them to your route. Importing a page
+                      does not publish it to other drivers.
+                    </p>
+                    <p className="mt-3">
+                      FreightIQ asks OpenAI not to store the response for later retrieval.
+                      OpenAI may retain data for abuse monitoring under its{" "}
+                      <a className="underline" href="https://developers.openai.com/api/docs/guides/your-data">
+                        data controls
+                      </a>.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg font-semibold text-stone-950">
+                      Profile and entrance photos
+                    </h3>
+                    <p className="mt-2">
+                      Founding Drivers can choose, replace, or remove an optional profile photo
+                      on the website. FreightIQ stores it privately and may display it to
+                      authorized program participants and administrators.
+                    </p>
+                    <p className="mt-3">
+                      FreightIQ retains a limited number of entrance photos from an earlier
+                      stop-reporting feature. The current app does not display those archived
+                      photos or accept new entrance photos.
                     </p>
                     <p className="mt-3">
                       Access to the archived files is restricted. They are retained only while
@@ -321,8 +356,9 @@ export default function PrivacyPolicyPage() {
                     </h3>
                     <p className="mt-2">
                       FreightIQ stores certain information locally on your device, including
-                      authentication state, onboarding status, profile-setup status, and cached stop
-                      information. The app provides controls for clearing locally cached stops.
+                      authentication state, onboarding status, profile-setup status, route stops,
+                      addresses, and cached stop information. The app provides controls for
+                      clearing locally cached stops.
                     </p>
                   </div>
 
@@ -436,6 +472,14 @@ export default function PrivacyPolicyPage() {
                 </PolicySection>
 
                 <PolicySection id="retention-and-deletion" title="Retention and account deletion">
+                  <p>
+                    To let you resume an unfinished import, FreightIQ saves the draft and prepared
+                    images on your device. The app removes these working copies when you add the
+                    stops to your route, discard the draft, sign out, or switch accounts.
+                    Temporary files created while selecting or resizing images may remain until
+                    the device clears its cache. Clearing the draft leaves your original photos
+                    and any stops already added to your route in place.
+                  </p>
                   <p>
                     Short-lived security counters and repeat-read identifiers normally expire within
                     two hours. Observation records and security review cases, decisions, and queued
