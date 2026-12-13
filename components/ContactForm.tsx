@@ -53,7 +53,11 @@ export function ContactForm() {
 
     if (error) {
       setStatus("error");
-      setErrorMessage("Something went wrong sending your message. Please try again.");
+      setErrorMessage(
+        error.context?.status === 429
+          ? "Too many messages. Please try again in 15 minutes."
+          : "Something went wrong sending your message. Please try again.",
+      );
       return;
     }
 
@@ -145,6 +149,7 @@ export function ContactForm() {
           <input
             id="name"
             name="name"
+            maxLength={120}
             type="text"
             autoComplete="name"
             required
@@ -163,6 +168,7 @@ export function ContactForm() {
           <input
             id="email"
             name="email"
+            maxLength={254}
             type="email"
             autoComplete="email"
             required
@@ -206,6 +212,7 @@ export function ContactForm() {
           <textarea
             id="message"
             name="message"
+            maxLength={4000}
             rows={6}
             required
             className={fieldClassName}

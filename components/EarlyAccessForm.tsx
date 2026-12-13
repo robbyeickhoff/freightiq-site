@@ -55,7 +55,11 @@ export function EarlyAccessForm() {
 
     if (error) {
       setStatus("error");
-      setErrorMessage("Something went wrong submitting your request. Please try again.");
+      setErrorMessage(
+        error.code === "PT429"
+          ? "Too many requests. Please try again in 15 minutes."
+          : "Something went wrong submitting your request. Please try again.",
+      );
       return;
     }
 
@@ -73,7 +77,7 @@ export function EarlyAccessForm() {
 
     if (notifyError) {
       setStatus("error");
-      setErrorMessage(`Request saved, but notification failed: ${notifyError.message}`);
+      setErrorMessage("Your request was saved, but the notification could not be sent. No need to resubmit.");
       return;
     }
 

@@ -54,7 +54,11 @@ export function FoundingDriverRequestForm() {
 
     if (error) {
       setStatus("error");
-      setErrorMessage("Something went wrong submitting your request. Please try again.");
+      setErrorMessage(
+        error.code === "PT429"
+          ? "Too many requests. Please try again in 15 minutes."
+          : "Something went wrong submitting your request. Please try again.",
+      );
       return;
     }
 
@@ -72,7 +76,7 @@ export function FoundingDriverRequestForm() {
 
     if (notifyError) {
       setStatus("error");
-      setErrorMessage("Your request was saved, but the notification could not be sent.");
+      setErrorMessage("Your request was saved, but the notification could not be sent. No need to resubmit.");
       return;
     }
 
