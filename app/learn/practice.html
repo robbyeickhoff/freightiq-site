@@ -9,6 +9,7 @@
   <link rel="icon" href="/freightiq-sunrise-icon-v1.png">
   <link rel="stylesheet" href="/learn/style.css">
   <link rel="stylesheet" href="/learn/manifest/portrait.css">
+  <link rel="stylesheet" href="/learn/tutorial-list.css">
 </head>
 <body>
 <a class="skip" href="#tutorial">Skip to tutorial</a>
@@ -17,14 +18,21 @@
   <section class="intro">
     <div>
       <h1>Practice <span class="sunrise-text">&amp; Learn</span></h1>
-      <p class="lede">Try FreightIQ with interactive walkthroughs.</p>
+      <p class="lede">Practice common FreightIQ tasks before you head out. These short, interactive walkthroughs let you try each step at your own pace, so you’ll know what to do when you’re in the field and deliveries are waiting.</p>
     </div>
   </section>
-  <section id="tutorial" class="walkthrough" aria-labelledby="create-stop-walkthrough">
-    <div>
+  <details id="tutorial" class="tutorial" name="freightiq-tutorial">
+    <summary>
+      <div class="tutorial-copy">
       <h2 id="create-stop-walkthrough">How to Create a Stop and Add Intel</h2>
       <p>Find an address, check the stop pin, and save Core Intel and a Delivery Zone.</p>
-    </div>
+      </div>
+      <span class="tutorial-action" aria-hidden="true">
+        <span class="tutorial-start">Start tutorial</span>
+        <span class="tutorial-close">Close tutorial</span>
+      </span>
+    </summary>
+    <section class="walkthrough" aria-labelledby="create-stop-walkthrough">
     <div class="portrait-walkthrough" hidden>
       <div class="portrait-screen" aria-busy="true">
         <img alt="" width="780" height="1690">
@@ -47,12 +55,20 @@
         allowfullscreen
       ></iframe>
     </div>
-  </section>
-  <section id="import-manifest" class="walkthrough manifest-walkthrough" aria-labelledby="manifest-walkthrough">
-    <div>
+    </section>
+  </details>
+  <details id="import-manifest" class="tutorial" name="freightiq-tutorial">
+    <summary>
+      <div class="tutorial-copy">
       <h2 id="manifest-walkthrough">Import a Manifest</h2>
       <p>Add a manifest photo, review the deliveries, and import the stops into Today’s Route.</p>
-    </div>
+      </div>
+      <span class="tutorial-action" aria-hidden="true">
+        <span class="tutorial-start">Start tutorial</span>
+        <span class="tutorial-close">Close tutorial</span>
+      </span>
+    </summary>
+    <section class="walkthrough manifest-walkthrough" aria-labelledby="manifest-walkthrough">
     <div class="portrait-walkthrough" data-image-directory="/learn/manifest/" hidden>
       <div class="portrait-screen" aria-busy="true">
         <img alt="" width="780" height="1695">
@@ -94,12 +110,20 @@
         allowfullscreen
       ></iframe>
     </div>
-  </section>
-  <section id="restricted-road" class="walkthrough restricted-road-walkthrough" aria-labelledby="restricted-road-walkthrough">
-    <div>
+    </section>
+  </details>
+  <details id="restricted-road" class="tutorial" name="freightiq-tutorial">
+    <summary>
+      <div class="tutorial-copy">
       <h2 id="restricted-road-walkthrough">Mark a Restricted Road</h2>
       <p>Mark a road section to avoid, preview the approach, and share the restriction with other drivers.</p>
-    </div>
+      </div>
+      <span class="tutorial-action" aria-hidden="true">
+        <span class="tutorial-start">Start tutorial</span>
+        <span class="tutorial-close">Close tutorial</span>
+      </span>
+    </summary>
+    <section class="walkthrough restricted-road-walkthrough" aria-labelledby="restricted-road-walkthrough">
     <div class="portrait-walkthrough" data-image-directory="/learn/restricted-road/" hidden>
       <div class="portrait-screen" aria-busy="true">
         <img alt="" width="780" height="1695">
@@ -137,8 +161,10 @@
         allowfullscreen
       ></iframe>
     </div>
-  </section>
+    </section>
+  </details>
 </main>
   <script src="/learn/portrait.js" defer></script>
+  <script src="/learn/tutorial-list.js" defer></script>
 </body>
 </html>

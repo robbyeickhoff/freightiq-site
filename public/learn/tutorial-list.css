@@ -1,0 +1,46 @@
+.intro .lede {
+  max-width: 58ch;
+}
+
+.tutorial {
+  width: min(1280px, calc(100% - 24px));
+  margin: 0 auto 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  scroll-margin-top: 12px;
+}
+
+.tutorial summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 18px 22px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: inherit;
+}
+
+.tutorial summary::-webkit-details-marker { display: none; }
+.tutorial summary:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.tutorial summary:hover { background: var(--raised); }
+.tutorial-copy p { margin-top: 3px; color: var(--muted); font-size: 14px; }
+.tutorial-action { color: var(--amber); font-size: 14px; font-weight: 650; white-space: nowrap; }
+.tutorial:not([open]) .tutorial-close,
+.tutorial[open] .tutorial-start { display: none; }
+
+.tutorial .walkthrough {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+
+@media (max-width: 760px) {
+  body:has(.tutorial[name]) .intro { display: flex; }
+  .tutorial summary { padding: 13px 16px; flex-wrap: wrap; gap: 5px 16px; }
+  .tutorial-copy h2 { font-size: 19px; line-height: 1.25; }
+  .tutorial-copy p { line-height: 1.45; }
+  .tutorial[open] .walkthrough { padding-bottom: 12px; }
+}
