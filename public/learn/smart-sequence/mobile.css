@@ -1,0 +1,59 @@
+/* Place the opening prompt between the route header and the first delivery. */
+.smart-sequence-walkthrough .portrait-walkthrough {
+  container-type: inline-size;
+}
+.smart-sequence-walkthrough .portrait-screen:has(.portrait-target[aria-label="Sequence Stops"]) {
+  overflow: visible;
+}
+.smart-sequence-walkthrough .portrait-screen:has(.portrait-target[aria-label="Sequence Stops"]) img { border-radius: inherit; }
+.smart-sequence-walkthrough .portrait-target[aria-label="Sequence Stops"] ~ .portrait-instruction {
+  left: calc(39.5% + 7px);
+  right: max(-18%, calc(50% - 50cqw - 5px));
+  width: auto;
+  top: 16%;
+  text-wrap: balance;
+  transform: translateY(-50%);
+  padding: 1.5% 2%;
+  font-size: clamp(8px, min(3.3cqw, calc((100svh - 178px) * 0.0205)), 13px);
+  line-height: 1.18;
+}
+.smart-sequence-walkthrough .portrait-target[aria-label="Sequence Stops"] ~ .portrait-instruction::after {
+  left: -5px;
+  top: calc(64% - 5px);
+  bottom: auto;
+  transform: rotate(-45deg);
+}
+
+.smart-sequence-walkthrough .portrait-screen:has(img[alt="FreightIQ walkthrough, step 11"]),
+.smart-sequence-walkthrough [data-prompt-placement="segment"] .portrait-screen {
+  container-type: inline-size;
+}
+.smart-sequence-walkthrough img[alt="FreightIQ walkthrough, step 11"] ~ .portrait-instruction {
+  max-width: 94%;
+  padding: 1.25cqw 2cqw;
+  font-size: min(13px, 4.45cqw);
+  line-height: 1.18;
+}
+.smart-sequence-walkthrough [data-prompt-placement="segment"] .portrait-instruction {
+  font-size: min(13px, 4.8cqw);
+  padding: 2cqw 3cqw;
+  line-height: 1.25;
+}
+
+/* Outline the three lines of segment text without creating a tap target. */
+.smart-sequence-walkthrough [data-prompt-placement="segment"] .portrait-screen::after {
+  content: "";
+  position: absolute;
+  left: 5.7%;
+  top: 60.3%;
+  width: 41.4%;
+  height: 6.7%;
+  box-sizing: border-box;
+  border: 1.5px solid #ffd27a;
+  border-radius: 2cqw;
+  pointer-events: none;
+}
+
+.smart-sequence-walkthrough [data-prompt-placement="complete"] {
+  --completion-center: 78.5%;
+}
