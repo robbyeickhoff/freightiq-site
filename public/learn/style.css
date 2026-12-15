@@ -158,3 +158,26 @@
 .portrait-controls button { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: #fff; cursor: pointer; }
 .portrait-controls button:disabled { opacity: .45; cursor: default; }
 .portrait-controls .portrait-replay { background: var(--amber); color: #21170a; font-weight: 650; }
+
+/* End lessons on the result, with no pointer or tap target.
+   Set the final step's placement to "complete" and separate the title
+   from the recap with a newline. Adjust the center for each screenshot. */
+.portrait-walkthrough[data-prompt-placement="complete"] .portrait-screen {
+  container-type: inline-size;
+}
+.portrait-walkthrough[data-prompt-placement="complete"] .portrait-instruction {
+  top: var(--completion-center, 50%);
+  transform: translate(-50%, -50%);
+  width: 94%;
+  max-width: 94%;
+  padding: 2.5cqw;
+  white-space: pre-line;
+  text-align: center;
+  font-size: min(15px, 4.55cqw);
+  line-height: 1.27;
+}
+.portrait-walkthrough[data-prompt-placement="complete"] .portrait-instruction::first-line {
+  font-size: 1.17em;
+  line-height: 1.55;
+  font-weight: 750;
+}

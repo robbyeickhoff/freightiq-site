@@ -1,0 +1,49 @@
+/* Leave the search filters visible beneath the field. */
+.build-route-walkthrough .portrait-target[aria-label^="Search for "] ~ .portrait-instruction {
+  top: 31%;
+}
+.build-route-walkthrough .portrait-target::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+}
+.build-route-walkthrough .portrait-walkthrough > span.portrait-instruction { display: block; }
+/* Keep confirmation details and the new stop order readable. */
+.build-route-walkthrough .portrait-screen:has(img[alt$="step 2"]) { --below: 60.3%; }
+.build-route-walkthrough .portrait-screen:has(img[alt$="step 16"]) { --below: 66.8%; }
+.build-route-walkthrough .portrait-screen:has(img[alt$="step 17"]) { --below: 68.3%; }
+.build-route-walkthrough .portrait-screen:has(img[alt$="step 18"]) { --below: 60.8%; }
+.build-route-walkthrough .portrait-screen:has(:is(img[alt$="step 2"], img[alt$="step 16"], img[alt$="step 17"], img[alt$="step 18"])) .portrait-instruction {
+  top: calc(var(--below) + 7px);
+  transform: translateX(calc(-1 * var(--callout-align)));
+  &::after {
+    top: -5px;
+    bottom: auto;
+    transform: translateX(-50%) rotate(45deg);
+  }
+}
+/* Keep the Patagonia confirmation visible under Done. */
+.build-route-walkthrough .portrait-screen:has(img[alt$="step 13"]) .portrait-instruction {
+  top: 17.5%;
+}
+
+/* The pictured keyboard activates the same button as the highlighted search field. */
+.build-route-walkthrough .route-keyboard { display: none; }
+.build-route-walkthrough .portrait-target[aria-label^="Search for "]:not([hidden]) + .route-keyboard {
+  display: block;
+  position: absolute;
+  inset: 64% 0 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Keep the entire Move stop menu visible, including Cancel. */
+.build-route-walkthrough .portrait-target[aria-label="Move Up One Spot"] ~ .portrait-instruction {
+  top: calc(65.5% + 9px);
+}
+
+.build-route-walkthrough { --completion-center: 68.4%; }
