@@ -31,7 +31,7 @@
     let index = 0;
 
     const imageUrl = (number) => lesson
-      ? player.dataset.imageDirectory + String(number).padStart(2, '0') + '.webp'
+      ? player.dataset.imageDirectory + (typeof number === 'string' ? number + '.svg' : String(number).padStart(2, '0') + '.webp')
       : '/learn/portrait/' + String(number).padStart(2, '0') + (number === 17 ? '.jpg' : '.webp');
 
     const images = new Map();
@@ -62,7 +62,9 @@
 
     function placeInstruction(bounds, calloutTop) {
       const [left, top, width, height] = bounds;
-      const above = calloutTop !== undefined || (top >= 38 && top + height > 54);
+      // Earlier lessons use an explicit null to position the prompt above the target.
+      const positioned = player.hasAttribute('data-auto-placement') ? calloutTop != null : calloutTop !== undefined;
+      const above = positioned || (top >= 38 && top + height > 54);
       const center = left + width / 2;
       const align = Math.min(85, Math.max(15, center));
       // Center the box in the screenshot while pointing to off-center controls.
@@ -74,11 +76,12 @@
       instruction.dataset.side = above ? 'above' : 'below';
     }
 
-    async function render(step) {
+    async function render(step, finished = false) {
       const current = ++request;
       player.hidden = !mobile.matches;
       if (player.hidden) return;
-      const [number, prompt, label, bounds, calloutTop, placement] = steps[step];
+      const [number, prompt, label, bounds, calloutTop, placement, interaction] = steps[step];
+      const finishAction = step === steps.length - 1 && player.dataset.finish;
       stage.setAttribute('aria-busy', 'true');
       status.hidden = true;
       let image;
@@ -99,15 +102,25 @@
       image.alt = 'FreightIQ walkthrough, step ' + (index + 1);
       if (image !== screen) screen.replaceWith(image);
       screen = image;
-      instruction.textContent = prompt;
-      instruction.hidden = false;
+      instruction.textContent = finished ? player.dataset.finish : prompt;
+      instruction.hidden = number === 'intro' || number === 'tip';
+      if (instruction.hidden) image.alt = prompt;
+      if (interaction === 'advance') {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'portrait-prompt-target';
+        button.setAttribute('aria-label', 'Next');
+        button.addEventListener('click', advance);
+        instruction.append(button);
+      }
       progress.textContent = (index + 1) + ' of ' + steps.length;
       back.disabled = index === 0;
-      const complete = index === steps.length - 1;
+      const complete = index === steps.length - 1 && (!finishAction || finished);
       next.textContent = complete ? 'Replay lesson' : 'Next';
       next.classList.toggle('portrait-replay', complete);
-      target.hidden = !bounds;
-      if (bounds) {
+      target.disabled = interaction === 'read-only';
+      target.hidden = !bounds || finished;
+      if (!target.hidden) {
         const [left, top, width, height] = bounds.map(value => value + '%');
         Object.assign(target.style, { left, top, width, height });
         target.setAttribute('aria-label', label);
@@ -125,7 +138,7 @@
         else stage.append(instruction);
       }
       stage.setAttribute('aria-busy', 'false');
-      if (tappedHotspot && complete) next.focus({ preventScroll: true });
+      if (tappedHotspot && (target.disabled || target.hidden)) next.focus({ preventScroll: true });
 
       const upcoming = steps[index + 1];
       if (upcoming) loadImage(upcoming[0]).catch(() => {});
@@ -139,8 +152,15 @@
     }
 
     back.addEventListener('click', () => move(Math.max(0, index - 1)));
-    next.addEventListener('click', () => move(status.hidden ? (index + 1) % steps.length : retryStep));
-    target.addEventListener('click', () => move(index + 1));
+    function advance() {
+      if (!status.hidden) return move(retryStep);
+      if (index === steps.length - 1 && player.dataset.finish && !target.hidden) {
+        return render(index, true);
+      }
+      move((index + 1) % steps.length);
+    }
+    next.addEventListener('click', advance);
+    target.addEventListener('click', advance);
     mobile.addEventListener('change', () => render(index));
     render(index);
   }

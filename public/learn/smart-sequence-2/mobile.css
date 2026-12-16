@@ -1,0 +1,85 @@
+#smart-sequence-2 .portrait-screen {
+  container-type: inline-size;
+}
+#smart-sequence-2 .portrait-target:disabled {
+  cursor: default;
+  opacity: 1;
+}
+#smart-sequence-2 [data-prompt-placement="beside"] .portrait-instruction {
+  top: 17.1%;
+  left: 43%;
+  width: 55%;
+  max-width: none;
+  padding: 1.6cqw 2cqw;
+  line-height: 1.18;
+  font-size: min(13px, 4.35cqw);
+  transform: translateY(-50%);
+}
+#smart-sequence-2 .portrait-target[aria-label="Smart Sequence"] ~ .portrait-instruction {
+  left: 45%;
+  width: 53%;
+  top: 23%;
+}
+#smart-sequence-2 .portrait-target[aria-label="Done"] ~ .portrait-instruction[data-side="below"] {
+  left: 2%;
+  width: 72%;
+}
+#smart-sequence-2 [data-prompt-placement="beside"] .portrait-instruction::after {
+  left: -5px;
+  top: calc(50% - 5px);
+  transform: rotate(-45deg);
+}
+#smart-sequence-2 .portrait-target[aria-label="Done"] ~ .portrait-instruction[data-side="below"]::after {
+  left: auto;
+  right: -5px;
+  transform: rotate(135deg);
+}
+#smart-sequence-2 [data-prompt-placement="choices"] .portrait-instruction {
+  top: 62%;
+}
+#smart-sequence-2 [data-prompt-placement="result"] .portrait-instruction {
+  top: auto;
+  bottom: 23%;
+}
+#smart-sequence-2 [data-prompt-placement="result"] [data-next]::after {
+  content: " →";
+}
+#smart-sequence-2 [data-prompt-placement="complete"] {
+  --completion-center: 23%;
+}
+
+/* Both prompts sit above Time constraint. The blue outline marks the tap target. */
+#smart-sequence-2 [data-prompt-placement="reasons"] .portrait-instruction::after {
+  display: none;
+}
+#smart-sequence-2 [data-prompt-placement="reasons"] .portrait-instruction,
+#smart-sequence-2 [data-prompt-placement="position"] .portrait-instruction {
+  max-width: 94%;
+  padding: 1.7cqw 2cqw;
+  font-size: min(13px, 4.8cqw);
+  line-height: 1.2;
+}
+/* The row below the highlighted choices contains different actions. */
+#smart-sequence-2 [data-prompt-placement="choices"] .portrait-instruction::after {
+  display: none;
+}
+#smart-sequence-2 .portrait-target[aria-label="Done"]:enabled::before {
+  content: "";
+  position: absolute;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#smart-sequence-2 .portrait-prompt-target {
+  position: absolute;
+  inset: -3px;
+  min-height: 0;
+  padding: 0;
+  border: 2px solid #5277ff;
+  border-radius: 11px;
+  background: transparent;
+  pointer-events: auto;
+}
