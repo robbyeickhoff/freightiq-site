@@ -58,8 +58,8 @@
 .route-phone { display: none; }
 
 @media (max-width: 760px) {
-  .navigate-route-walkthrough .walkthrough-player { display: none; }
-  .navigate-route-walkthrough .route-phone {
+  .phone-lesson .walkthrough-player { display: none; }
+  .phone-lesson .route-phone {
     display: block;
     width: 100%;
     height: min(100svh, 1020px);

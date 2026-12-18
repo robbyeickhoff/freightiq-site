@@ -137,6 +137,13 @@ async function show(n){
  image.alt='FreightIQ · '+n+' of 17';$('img').replaceWith(image);
  promptBox.textContent=copy;
  if(!rects[n]){const [title,body]=copy.split('\n');const heading=document.createElement('strong');heading.textContent=title;promptBox.replaceChildren(heading,body)}
+ if(n===1){
+   const start=document.createElement('button');
+   start.className='intro-target';
+   start.setAttribute('aria-label','Begin lesson');
+   start.onclick=()=>show(2);
+   promptBox.append(start);
+ }
  hit.hidden=!rects[n];hit.setAttribute('aria-label',label);
  back.disabled=n===1;next.textContent=n===17?'Replay lesson':n===1?'Next →':'Next';
  next.classList.toggle('replay',n===17);

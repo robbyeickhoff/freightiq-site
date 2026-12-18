@@ -8,8 +8,8 @@
     tutorial.scrollIntoView({ block: 'start' });
   }
 
-  // Keep the phone controls in view when opening either route lesson.
-  for (const lesson of document.querySelectorAll('#import-manifest, #navigate-route')) {
+  // Keep the phone controls in view when opening a phone lesson.
+  for (const lesson of document.querySelectorAll('#import-manifest, #navigate-route, #additional-intel')) {
     lesson.addEventListener('toggle', () => {
       if (lesson.open && matchMedia('(max-width: 760px)').matches) {
         const player = lesson.querySelector('.route-phone, .portrait-walkthrough');
