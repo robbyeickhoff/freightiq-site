@@ -2,7 +2,7 @@
   max-width: 58ch;
 }
 
-.tutorial {
+.group {
   width: min(1280px, calc(100% - 24px));
   margin: 0 auto 12px;
   border: 1px solid var(--line);
@@ -11,19 +11,66 @@
   scroll-margin-top: 12px;
 }
 
+.group { overflow: clip; }
+.group > summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  cursor: pointer;
+  list-style: none;
+}
+.group > summary::-webkit-details-marker { display: none; }
+.group > summary:hover, .group[open] > summary { background: var(--raised); }
+.group > summary:focus-visible { outline: 3px solid var(--amber); outline-offset: -3px; }
+.group svg {
+  flex: none;
+  width: 28px;
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.group h2, .tutorial-copy h3 { margin: 0; letter-spacing: -.035em; line-height: 1.25; }
+.group h2 { font-size: 22px; }
+.group > summary p { color: var(--muted); margin: 4px 0 0; font-size: 15px; line-height: 1.45; }
+.group small { margin-left: auto; color: var(--amber); white-space: nowrap; font-size: 14px; font-weight: 650; }
+.group > summary i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: solid var(--amber);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin: 0 4px 5px;
+}
+.group[open] > summary i { transform: rotate(225deg); margin-top: 8px; }
+.start-here {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber);
+  background: #ffb04520;
+  border-radius: 7px;
+  padding: 3px 9px;
+  margin-bottom: 5px;
+}
+.tutorial { border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+.tutorial-copy h3 { font-size: 18px; }
 .tutorial summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
-  padding: 18px 22px;
+  padding: 18px 24px 18px 70px;
   cursor: pointer;
   list-style: none;
   border-radius: inherit;
 }
 
 .tutorial summary::-webkit-details-marker { display: none; }
-.tutorial summary:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.tutorial summary:focus-visible { outline: 3px solid var(--amber); outline-offset: -3px; }
 .tutorial summary:hover { background: var(--raised); }
 .tutorial-copy p { margin-top: 3px; color: var(--muted); font-size: 14px; }
 .tutorial-action { color: var(--amber); font-size: 14px; font-weight: 650; white-space: nowrap; }
@@ -39,8 +86,19 @@
 
 @media (max-width: 760px) {
   body:has(.tutorial[name]) .intro { display: flex; }
+  .group > summary {
+    display: grid;
+    grid-template-columns: 23px minmax(0, 1fr) 13px;
+    gap: 6px 11px;
+    padding: 16px;
+    align-items: start;
+  }
+  .group svg { width: 23px; }
+  .group h2 { font-size: 19px; }
+  .group small { grid-column: 2; margin: 0; font-size: 13px; }
+  .group > summary i { grid-area: 1 / 3; margin-top: 5px; }
   .tutorial summary { padding: 13px 16px; flex-wrap: wrap; gap: 5px 16px; }
-  .tutorial-copy h2 { font-size: 19px; line-height: 1.25; }
+  .tutorial-copy h3 { font-size: 17px; line-height: 1.25; }
   .tutorial-copy p { line-height: 1.45; }
   .tutorial[open] .walkthrough { padding-bottom: 12px; }
 }
@@ -65,5 +123,20 @@
     height: min(100svh, 1020px);
     border: 0;
     border-radius: 12px;
+  }
+}
+
+@media (min-width: 761px) {
+  .tutorial .walkthrough {
+    justify-content: center;
+    padding-block: 4px 16px;
+  }
+  .tutorial .walkthrough-player {
+    /* Reserve room for the lesson header and Arcade's player controls. */
+    flex-basis: min(100%, max(520px, calc((100svh - var(--summary-height, 100px) - 77px) * 1.6)));
+    padding-bottom: 0;
+    aspect-ratio: 8 / 5;
+    box-sizing: content-box;
+    padding-top: 41px;
   }
 }
