@@ -9,7 +9,7 @@
   }
 
   // Keep the phone controls in view when opening a phone lesson.
-  for (const lesson of document.querySelectorAll('#import-manifest, #navigate-route, #additional-intel, #operations-board, #driving-alerts, #offline-stop-access')) {
+  for (const lesson of document.querySelectorAll('#setting-up-freightiq, #import-manifest, #navigate-route, #additional-intel, #operations-board, #driving-alerts, #offline-stop-access')) {
     lesson.addEventListener('toggle', () => {
       if (lesson.open && matchMedia('(max-width: 760px)').matches) {
         const player = lesson.querySelector('.route-phone, .portrait-walkthrough');
