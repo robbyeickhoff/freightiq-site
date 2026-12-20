@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Operations Board and Reporting Conditions | FreightIQ Practice &amp; Learn</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090c0f;color:#f7f4ef;font:14px Geist,Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%;display:grid;place-items:center;min-height:100vh;min-height:100svh}
+main{--v:100vh;--v:100svh;--top:max(17px,env(safe-area-inset-top));--bottom:max(10px,env(safe-area-inset-bottom));--height:calc(var(--v) - var(--top) - var(--bottom) - 62px);width:min(100%,calc(var(--v)*1.6));height:var(--v);padding:var(--top) 0 var(--bottom);display:grid;justify-items:center;align-content:center;gap:16px;background:radial-gradient(ellipse at 82% 105%,#5a82dd 0%,transparent 62%),radial-gradient(ellipse at 12% 110%,#58b8ef 0%,transparent 70%),linear-gradient(155deg,#d7eafa,#f4f9fb 54%,#c8d9fa);box-shadow:inset 0 0 0 1px #b9cee0;border-radius:16px}
+section{width:min(calc(100vw - 42px),calc(var(--height)*1320/2868),510px);aspect-ratio:1320/2868;position:relative;container-type:inline-size;background:#090c0f;border-radius:15% / 6.9%;box-shadow:0 0 0 5px #060709,0 0 0 7px #454951,5px 12px 20px 5px #17304b5c}
+img{width:100%;height:100%;display:block;border-radius:inherit;user-select:none;-webkit-user-drag:none}
+button{font:inherit;font-weight:600;border-radius:9px;cursor:pointer;touch-action:manipulation;color:white;border:1px solid #ffffff25;background:#111518;height:44px;padding:0 13px;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid white;outline-offset:2px}
+nav{display:flex;align-items:center;justify-content:space-between;color:#182d48;font-size:14px;width:min(calc(100% - 28px),460px)}
+#next.replay{background:#ffd27a;color:#21170a;font-weight:650}
+#hit{position:absolute;border:clamp(2px,.77cqw,3px) solid #5277ff;background:transparent;padding:0;border-radius:var(--radius,3cqw)}
+#hit:active{background:#5277ff2b}
+#hit.bar:before{content:'';position:absolute;inset:-8px -9px -3px}
+article{position:absolute;left:50%;transform:translate(-50%,var(--shift,0%));width:94%;padding:clamp(7px,2.6cqw,12px) clamp(8px,3.3cqw,15px);background:#ffd27a;border:1px solid #e9b85f;border-radius:clamp(9px,3cqw,14px);font-size:clamp(13px,4.6cqw,18px);line-height:1.28;color:#15120d;box-shadow:0 3px 10px #0002;white-space:pre-line;text-wrap:pretty}
+article.above:after,article.below:after{content:"";position:absolute;width:9px;height:9px;left:var(--arrow);background:#ffd27a;transform:translateX(-50%) rotate(45deg)}
+.above:after{bottom:-5px;border-right:1px solid #e9b85f;border-bottom:1px solid #e9b85f}
+.below:after{top:-5px;border-left:1px solid #e9b85f;border-top:1px solid #e9b85f}
+.bookend{text-align:center;line-height:1.32;text-wrap:balance;padding:3.6cqw}
+strong{display:block;font-size:1.19em;line-height:1.17;margin-bottom:.48em;font-weight:750;letter-spacing:-.02em}
+@container (max-width:270px){article{padding:6px 7px;line-height:1.19;width:96%}.bookend{padding:8px}}
+@media(max-width:760px){main{border-radius:0}}
+@media(max-height:490px) and (orientation:landscape){main{grid-template-columns:45% 55%;width:100%;gap:0;--height:calc(var(--v) - 36px);align-items:center}nav{flex-wrap:wrap;align-self:end;margin-bottom:4px;width:95%;gap:3px;font-size:12px}button{padding:0 9px}article{position:fixed;left:72.5%;top:44%!important;transform:translate(-50%,-50%);width:50vw;font-size:14px;line-height:1.22}section{container-type:normal}#hit{border-radius:6px!important}article:after{display:none}#hit{border-width:2px}.bookend{padding:10px}}
+@media(max-height:545px) and (orientation:portrait){main{--top:max(10px,env(safe-area-inset-top));--bottom:max(4px,env(safe-area-inset-bottom));--height:calc(var(--v) - var(--top) - var(--bottom) - 56px);gap:11px}.bookend{line-height:1.2;padding:6px}}
+
+#hit:before{content:"";position:absolute;inset:var(--pad,0) var(--wide,0);border-radius:inherit}
+#hit{--pad:min(0px,calc(50% - 21px));--wide:min(0px,calc(50% - 21px))}
+article{pointer-events:none}
+@media(orientation:portrait){
+ article{font-size:clamp(13px,4.45cqw,18px);line-height:1.23}
+ .bookend{padding:2.6cqw;line-height:1.24}
+ @container(max-width:260px){article,.bookend{padding:5px 6px;line-height:1.16;letter-spacing:-.12px}}
+}
+
+#hit:before{inset:var(--dy) var(--dx)}
+.card-action{pointer-events:auto;position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);padding:0;border:clamp(2px,.77cqw,3px) solid #5277ff;border-radius:inherit;background:transparent}
+.card-action:active{background:#5277ff2b}
+.bookend{width:88%;padding:4cqw}
+#replay{display:block;pointer-events:auto;background:#111518;color:#ffd27a;border-radius:999px;margin: .8em auto 0;height:clamp(38px,12cqw,48px);font-size:.94em}
+@media(max-height:490px) and (orientation:landscape){.bookend{width:50vw;padding:10px}#replay{height:38px}}
+</style>
+<main aria-label="Operations Board and Reporting Conditions">
+<section><img alt=""><button id="hit" hidden></button><article aria-live="polite" aria-atomic="true"></article></section>
+<nav aria-label="Lesson controls"><button id="back">Back</button><span id="progress"></span><button id="next">Next</button></nav>
+</main>
+<script src="lesson.js"></script>
+</html>
