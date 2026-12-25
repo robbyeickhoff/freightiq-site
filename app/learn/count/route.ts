@@ -4,7 +4,7 @@ import { getSupabaseConfig } from "@/lib/supabase/config";
 const screens = new Map<string, number>([
   ["setting-up-freightiq", 24], ["using-map-tools", 12], ["create-stop", 14],
   ["build-route", 19], ["import-manifest", 15], ["smart-sequence", 16],
-  ["smart-sequence-2", 18], ["navigate-route", 17], ["additional-intel", 21],
+  ["smart-sequence-2", 21], ["navigate-route", 17], ["additional-intel", 21],
   ["locked-personal-intel", 8], ["offline-stop-access", 14], ["operations-board", 16],
   ["driving-alerts", 7], ["restricted-road", 11],
 ]);

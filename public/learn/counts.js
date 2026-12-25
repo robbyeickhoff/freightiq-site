@@ -49,8 +49,7 @@
         }
         if (n > highest) {
           highest = n;
-          // The existing Volume 2 counter accepts steps through 18. Completion is separate.
-          if (id !== 'smart-sequence-2' || n <= 18) count(n);
+          count(n);
         }
         if (!finished && highest > 1 &&
             root.querySelector(replaySelector)) {
