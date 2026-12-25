@@ -11,8 +11,6 @@
   <link rel="stylesheet" href="/learn/manifest/portrait.css">
   <link rel="stylesheet" href="/learn/tutorial-list.css">
   <link rel="stylesheet" href="/learn/build-route/mobile.css">
-  <link rel="stylesheet" href="/learn/smart-sequence/mobile.css">
-  <link rel="stylesheet" href="/learn/smart-sequence-2/mobile.css">
 </head>
 <body>
 <a class="skip" href="#setting-up-freightiq">Skip to tutorial</a>
@@ -250,43 +248,12 @@
           <span class="tutorial-close">Close tutorial</span>
         </span>
       </summary>
-      <section class="walkthrough manifest-walkthrough smart-sequence-walkthrough" aria-labelledby="smart-sequence-walkthrough">
-      <div class="portrait-walkthrough" data-image-directory="/learn/smart-sequence/" hidden>
-        <div class="portrait-screen" aria-busy="true">
-          <img alt="" width="780" height="1695">
-          <button id="smart-sequence-target" class="portrait-target" type="button" hidden></button>
-          <span class="portrait-instruction" aria-live="polite" hidden></span>
-        </div>
-        <p class="portrait-status" role="status" hidden></p>
-        <div class="portrait-controls">
-          <button type="button" data-back>Back</button>
-          <span data-progress></span>
-          <button type="button" data-next>Next</button>
-        </div>
-        <script data-portrait-lesson type="application/json">
-        [
-          [1, "Your 11 stops are on Today’s Route. Tap Sequence Stops to put them in order.", "Sequence Stops", [3.6, 14.9, 35.9, 4.8]],
-          [2, "Tap Smart Sequence to have FreightIQ suggest a delivery order.", "Smart Sequence", [3.6, 20.5, 37.7, 5.0]],
-          [3, "Where will you begin your day? Tap Start from to see your options.", "Start from row", [5.7, 16.8, 88.6, 7.3]],
-          [4, "Home Base is already selected. Tap it to keep Grand Junction as your starting point.", "Home Base option", [5.7, 25.1, 88.6, 5.9]],
-          [5, "FreightIQ can choose your first stop. To pick one yourself, tap First delivery.", "First delivery row", [5.7, 25.4, 88.6, 6.8]],
-          [6, "Tap Sweet Ouray to make it your first delivery. FreightIQ will plan the remaining stops.", "Sweet Ouray row", [5.7, 53.5, 88.6, 4.9]],
-          [7, "Sweet Ouray is now first. Tap Finish at to choose where your day ends.", "Finish at row", [5.7, 33.8, 88.6, 6.9]],
-          [8, "Tap Home Base to include the drive back to Grand Junction.", "Home Base option", [5.7, 46.9, 88.6, 5.9]],
-          [9, "Tap Optimize My Route to preview the suggested order. Your stops won’t move until you apply it.", "Optimize My Route", [17.5, 89.7, 43.2, 5.2]],
-          [10, "FreightIQ estimates 6 hr 46 min of driving for this route. Tap View Stop Order to see all 11 stops.", "View Stop Order row", [5.7, 22.3, 88.6, 5.1]],
-          [11, "Sweet Ouray is first, just as you chose. Tap View Stop Order again to close the list.", "View Stop Order row", [5.7, 22.3, 88.6, 5.1], 22.3],
-          [12, "Tap Compare with Current Order to check the time and mileage for your original route.", "Compare with Current Order row", [5.7, 35.3, 88.6, 5.1]],
-          [13, "The suggested order cuts an estimated 4 hr 33 min and 187 miles from this trip. Tap Drive Segments.", "Drive Segments row", [5.7, 48.1, 88.6, 5.0]],
-          [14, "Each row shows the drive time and distance to that stop. Tap Spring Branch Forestry to see where that drive starts.", "2 · Spring Branch Forestry row", [5.7, 59.7, 88.6, 6.4]],
-          [15, "It’s a 16-minute drive from Sweet Ouray. Tap Apply Order to update Today’s Route. You can still move stops afterward.", "Apply Order", [23.9, 90.0, 29.8, 4.9], null, "segment"],
-          [16, "Tutorial complete!\nYour stops are now in the suggested order on Today’s Route. In Volume 2, you’ll learn how to teach FreightIQ your routing preferences.", null, null, null, "complete"]
-        ]
-        </script>
-      </div>
+      <section class="walkthrough phone-lesson" aria-labelledby="smart-sequence-walkthrough">
+      <iframe class="route-phone" data-src="/learn/smart-sequence/index.html"
+        title="Smart Sequence Volume 1 on mobile" loading="lazy"></iframe>
       <div class="walkthrough-player">
         <iframe
-          data-src="https://demo.arcade.software/P02yg1WTCafvRdE6YgjV?embed&amp;embed_mobile=tab&amp;embed_desktop=inline&amp;show_copy_link=true"
+          data-src="https://demo.arcade.software/Bw5oPzGWuyqhTaUcM5QE?embed&amp;embed_mobile=tab&amp;embed_desktop=inline&amp;show_copy_link=true"
           title="FreightIQ — Smart Sequence · Volume 1 · Optimize Your Route"
           loading="lazy"
           allow="clipboard-write; autoplay"
@@ -306,45 +273,12 @@
           <span class="tutorial-close">Close tutorial</span>
         </span>
       </summary>
-      <section class="walkthrough manifest-walkthrough smart-sequence-2-walkthrough" aria-labelledby="smart-sequence-2-walkthrough">
-      <div class="portrait-walkthrough" data-image-directory="/learn/smart-sequence-2/" data-auto-placement hidden>
-        <div class="portrait-screen" aria-busy="true">
-          <img alt="" width="780" height="1695">
-          <button id="smart-sequence-2-target" class="portrait-target" type="button" hidden></button>
-          <span class="portrait-instruction" aria-live="polite" hidden></span>
-        </div>
-        <p class="portrait-status" role="status" hidden></p>
-        <div class="portrait-controls">
-          <button type="button" data-back>Back</button>
-          <span data-progress></span>
-          <button type="button" data-next>Next</button>
-        </div>
-        <script data-portrait-lesson type="application/json">
-        [
-          ["intro", "Teach FreightIQ Your Routing Preferences. You know your customers, your territory and your trailer better than anyone. Learn how to adjust a suggested route and teach FreightIQ why you made those changes.", null, null],
-          ["tip", "Driver Tip. Choose Home Base if that’s where you’re leaving from. Pick a first delivery you can unload based on how the trailer is loaded. Smart Sequence can then plan the rest of your route around that first stop.", null, null],
-          [1, "Imagine Isun Skincare only accepts morning deliveries. Tap Isun Skincare to move it earlier.", "Isun Skincare row at position 3", [3.6, 43.5, 92.7, 6.3]],
-          [2, "Tap position 2 to move Isun Skincare ahead of Spring Branch Forestry.", "2 · Spring Branch Forestry row", [3.6, 23.8, 92.7, 5.0], 23.8, "position"],
-          [3, "Isun Skincare is now second and Spring Branch Forestry is third. Tap Done to confirm the new order.", "Done", [76.8, 14.7, 19.5, 4.8], null, "beside"],
-          [4, "For a one-time change, tap Skip. Since Isun’s hours are the same each visit, tap Isun Skincare.", "Isun Skincare moved-stop card", [3.6, 25.3, 92.7, 7.9]],
-          [5, "In this example, Isun only accepts morning deliveries. Tap Time constraint.", "Time constraint row", [5.5, 53.3, 89.1, 5.1]],
-          [6, "You can choose more than one reason. These hours are specific to Isun, so also tap Customer-specific reason.", "Customer-specific reason row", [5.5, 68.5, 89.1, 5.0], 53.3, "reasons"],
-          [7, "Tap Draft a Rule. FreightIQ uses your stop change and both reasons to suggest a rule you can review and edit.", "Draft a Rule", [35.5, 81.7, 29.1, 4.9], 53.3, "reasons"],
-          [8, "Read the draft. You can edit the explanation to include details like Isun’s morning receiving hours.", "Draft explanation", [7.3, 41.0, 85.2, 12.4], null, null],
-          [9, "Send for Review lets FreightIQ evaluate your suggestion for other drivers. It doesn’t save a personal rule.", "Send for Review", [38.2, 48.7, 36.8, 4.9], null, "choices"],
-          [10, "Today Only keeps the change just for this route. Tap Save for Me to keep the rule on this phone for future routes.", "Save for Me", [7.3, 48.7, 28.9, 4.9], null, "choices"],
-          [11, "Your routing rule has been saved. Tap Done to return to Today’s Route.", "Done", [43.9, 91.8, 12.3, 4.7]],
-          [12, "FreightIQ can now use your saved routing preference when suggesting future routes with similar driving conditions.", null, null, null, "result", "advance"],
-          [13, "Let’s see where you can review, disable or delete your saved routing rules. Tap Sequence Stops.", "Sequence Stops", [3.4, 14.7, 36.1, 4.8]],
-          [14, "Tap Smart Sequence to open Route Setup.", "Smart Sequence", [3.4, 20.6, 38.2, 4.8], null, "beside"],
-          [15, "Tap My Routing Rules to see the rules you’ve saved on this phone.", "My Routing Rules", [30.7, 43.1, 38.6, 4.8]],
-          [16, "Tutorial complete!\nThe Isun rule applies when the approach and exit areas match. Disable pauses the rule. Delete removes it.", null, null, null, "complete"]
-        ]
-        </script>
-      </div>
+      <section class="walkthrough phone-lesson" aria-labelledby="smart-sequence-2-walkthrough">
+      <iframe class="route-phone" data-src="/learn/smart-sequence-2/index.html"
+        title="Smart Sequence Volume 2 on mobile" loading="lazy"></iframe>
       <div class="walkthrough-player">
         <iframe
-          data-src="https://demo.arcade.software/v5Ta2YTaxvZVVVF59dle?embed&amp;embed_mobile=tab&amp;embed_desktop=inline&amp;show_copy_link=true"
+          data-src="https://demo.arcade.software/uq2ruX29BO89jCbughLH?embed&amp;embed_mobile=tab&amp;embed_desktop=inline&amp;show_copy_link=true"
           title="FreightIQ — Smart Sequence · Volume 2 · Teach FreightIQ Your Routing Preferences"
           loading="lazy"
           allow="clipboard-write; autoplay"
