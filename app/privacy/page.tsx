@@ -41,6 +41,8 @@ const useCases = [
   "Provide and update driver profiles",
   "Find addresses, display maps, plan routes, and provide turn-by-turn directions",
   "Read delivery manifests you choose to import and prepare stops for your review",
+  "Suggest a stop order, help draft routing rules, and review changes you choose to submit",
+  "Track monthly allowances, summarize feature use, and remember navigation acknowledgments",
   "Store, organize, and display stop intelligence",
   "Associate contributions and votes with the appropriate accounts",
   "Process Early Access and Founding Drivers Program requests",
@@ -63,19 +65,21 @@ const serviceProviders = [
     purpose: "authentication, database services, file storage, and server functions",
   },
   { name: "Mapbox", purpose: "address lookup, nearby search, maps, routing, and navigation" },
-  { name: "OpenAI", purpose: "reading manifest images and assisting with optional route sequencing" },
+  { name: "OpenAI", purpose: "reading manifest images, reviewing stop order, and drafting routing rules" },
   { name: "Apple Maps or Google Maps", purpose: "map display and interactions" },
   {
     name: "Resend",
-    purpose: "Contact, Early Access, Founding Drivers Program, and security notification emails",
+    purpose: "Contact, Early Access, Founding Drivers Program, security notification emails, and aggregate usage reports",
   },
   { name: "UptimeRobot", purpose: "service health monitoring and operational alerts" },
-  { name: "Vercel", purpose: "public website hosting" },
+  { name: "Vercel", purpose: "hosting the public website and the Smart Sequence route calculation service" },
 ];
 
 const userChoices = [
   "Update your username and tractor type through your FreightIQ profile",
   "Stop Driving Alerts in the app or change location permissions through your device settings",
+  "Arrange stops manually or review and change the order Smart Sequence suggests",
+  "Disable or delete personal rules under My Routing Rules in Smart Sequence",
   "Clear locally cached stop information through the app",
 ];
 
@@ -141,7 +145,7 @@ export default function PrivacyPolicyPage() {
                   <dt className="text-xs uppercase tracking-[0.14em] text-stone-500">
                     Last updated
                   </dt>
-                  <dd className="mt-1.5 text-sm font-semibold text-stone-100">December 12, 2026</dd>
+                  <dd className="mt-1.5 text-sm font-semibold text-stone-100">December 28, 2026</dd>
                 </div>
               </dl>
             </div>
@@ -165,8 +169,8 @@ export default function PrivacyPolicyPage() {
                 <p className="mt-2 text-sm leading-6 text-stone-400">
                   FreightIQ collects information needed to operate accounts, driver profiles, shared
                   stop intelligence, Operations updates, maps, navigation, Early Access requests,
-                  and support communications. Optional manifest imports send the pages you choose
-                  to OpenAI for processing.
+                  and support communications. OpenAI processes the manifest pages you choose to
+                  import and may help review stop order and draft routing rules in Smart Sequence.
                 </p>
               </article>
               <article className="rounded-[1.35rem] border border-white/10 bg-white/[0.035] p-5">
@@ -310,6 +314,75 @@ export default function PrivacyPolicyPage() {
                       <a className="underline" href="https://developers.openai.com/api/docs/guides/your-data">
                         data controls
                       </a>.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg font-semibold text-stone-950">
+                      Smart Sequence
+                    </h3>
+                    <p className="mt-2">
+                      When you use Smart Sequence, FreightIQ uses your starting point, delivery
+                      locations, any first and last deliveries you select, and applicable routing
+                      rules to suggest an order. Mapbox may process coordinates to estimate travel
+                      times and distances. Our route calculation service uses travel estimates,
+                      approach preferences, and your selected endpoint.
+                    </p>
+                    <p className="mt-3">
+                      FreightIQ may ask OpenAI to review the suggested order. For this review,
+                      we use numbered stops, travel times and distances, area groups, and ordering
+                      preferences. We leave out customer names, street addresses, and manifest images.
+                      You decide whether to apply the suggestion.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg font-semibold text-stone-950">
+                      AI-assisted routing rules
+                    </h3>
+                    <p className="mt-2">
+                      When you change the order and explain why, FreightIQ may use approximate
+                      stop areas, the original and revised orders, and your selected reasons to
+                      draft a rule. OpenAI may help write the draft using numbered stops, order
+                      changes, and those reasons. The OpenAI data controls linked above also apply
+                      to Smart Sequence and rule drafting.
+                    </p>
+                    <p className="mt-3">
+                      Save for Me keeps a personal rule on this device for your account. If you
+                      choose Send for Review, FreightIQ receives your rule text, including edits,
+                      selected reasons, approximate stop areas, and order changes linked to your
+                      account. Leave customer details out of the text. FreightIQ may use approved
+                      guidance to improve routes for other drivers.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg font-semibold text-stone-950">
+                      Monthly usage tracking
+                    </h3>
+                    <p className="mt-2">
+                      FreightIQ records successful manifest imports and distinct Smart Sequence
+                      routes for your account. We use the feature name, a coded identifier for the
+                      import or route, and timing information to count each item once, keep monthly
+                      allowances in sync across devices, and prepare weekly summaries. Rerunning
+                      Smart Sequence on the same route does not use another allowance.
+                    </p>
+                    <p className="mt-3">
+                      These usage records exclude manifest images, customer names, addresses, and
+                      route coordinates. Our internal weekly email reports totals across accounts.
+                      Monthly allowances reset on the first of the month, Mountain Time.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg font-semibold text-stone-950">
+                      Navigation acknowledgments
+                    </h3>
+                    <p className="mt-2">
+                      When you acknowledge the notice about built-in navigation being free for now,
+                      FreightIQ records this on your account so the notice won’t repeat on
+                      other devices. The acknowledgment contains no trip or location data and does
+                      not authorize a charge.
                     </p>
                   </div>
 
@@ -479,6 +552,12 @@ export default function PrivacyPolicyPage() {
                     Temporary files created while selecting or resizing images may remain until
                     the device clears its cache. Clearing the draft leaves your original photos
                     and any stops already added to your route in place.
+                  </p>
+                  <p>
+                    A monthly reset changes your allowance. It does not erase usage records.
+                    Deleting a personal rule on your device leaves any separate review submission
+                    in place. When you delete your account, FreightIQ removes your account-linked
+                    routing submissions, usage and allowance records, and navigation acknowledgment.
                   </p>
                   <p>
                     Short-lived security counters and repeat-read identifiers normally expire within
