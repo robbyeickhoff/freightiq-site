@@ -64,7 +64,7 @@ const serviceProviders = [
     name: "Supabase",
     purpose: "authentication, database services, file storage, and server functions",
   },
-  { name: "Mapbox", purpose: "address lookup, nearby search, maps, routing, and navigation" },
+  { name: "Mapbox", purpose: "address lookup, nearby search, maps, routing, navigation, diagnostics, and analytics" },
   { name: "OpenAI", purpose: "reading manifest images, reviewing stop order, and drafting routing rules" },
   { name: "Apple Maps or Google Maps", purpose: "map display and interactions" },
   {
@@ -239,7 +239,8 @@ export default function PrivacyPolicyPage() {
                     <p className="mt-3">
                       Stop intelligence may include business names and addresses, stop and
                       delivery-zone coordinates, delivery type, truck fit, backing requirements,
-                      approach guidance, operational notes, business contact details, votes,
+                      approach guidance, operational notes, business contact names and phone numbers,
+                      votes,
                       timestamps, and contributor identifiers.
                     </p>
                     <p className="mt-3">
@@ -276,6 +277,14 @@ export default function PrivacyPolicyPage() {
                       diagnostics. With permission, guidance can continue while the screen is
                       locked or another app is open. Apple or Google may also process map
                       interactions through their mapping services.
+                    </p>
+                    <p className="mt-3">
+                      Mapbox collects de-identified location and usage data to improve its maps
+                      and navigation. This can include precise or approximate location, a
+                      pseudonymous identifier, app interactions, crash reports, performance
+                      measurements, and other diagnostics. To opt out of Mapbox telemetry, open
+                      the information button on the navigation map and select the telemetry
+                      option. Navigation still needs location data to give directions.
                     </p>
                     <p className="mt-3">
                       FreightIQ does not intentionally maintain continuous device-location history.
@@ -446,6 +455,25 @@ export default function PrivacyPolicyPage() {
                   </div>
                   <div>
                     <h3 className="text-lg font-semibold text-stone-950">
+                      Login security alerts
+                    </h3>
+                    <p className="mt-2">
+                      When you request a login code, password recovery, or email or identity
+                      confirmation, FreightIQ emails its security inbox through Resend. The
+                      notice includes the account email, request time, and, when available,
+                      the approximate location and network provider from the request logs.
+                      The network location can be inaccurate and does not use your phone’s GPS.
+                      The notice never includes your code or password.
+                    </p>
+                    <p className="mt-3">
+                      A follow-up notice records the first sign-in to that account within one
+                      hour of the latest request. This helps investigate unexpected access.
+                      A sign-in alone does not tell us who requested or used a code.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg font-semibold text-stone-950">
                       Protecting shared information
                     </h3>
                     <p className="mt-2">
@@ -560,6 +588,11 @@ export default function PrivacyPolicyPage() {
                     routing submissions, usage and allowance records, and navigation acknowledgment.
                   </p>
                   <p>
+                    FreightIQ normally removes login alert records and their delivery queue
+                    entries from its database after seven days or when the account is deleted.
+                    Separate service logs and delivered emails have their own retention periods.
+                  </p>
+                  <p>
                     Short-lived security counters and repeat-read identifiers normally expire within
                     two hours. Observation records and security review cases, decisions, and queued
                     notification records normally expire after 30 days. Scheduled cleanup removes
@@ -628,6 +661,7 @@ export default function PrivacyPolicyPage() {
                   </p>
                 </PolicySection>
 
+                <span id="your-privacy-choices" className="block scroll-mt-24" aria-hidden="true" />
                 <PolicySection id="your-choices" title="Your choices and privacy requests">
                   <p>You may:</p>
                   <ul className="space-y-3">
