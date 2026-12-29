@@ -385,6 +385,31 @@ export default function PrivacyPolicyPage() {
 
                   <div>
                     <h3 className="text-lg font-semibold text-stone-950">
+                      How we estimate operating costs
+                    </h3>
+                    <p className="mt-2">
+                      We link daily usage totals to your account to estimate what it costs us to
+                      read manifests, review stop order, draft rules, look up addresses, calculate
+                      routes and provide navigation. These totals can include retries and failed
+                      requests. They do not change your monthly allowance or trigger a charge.
+                    </p>
+                    <p className="mt-3">
+                      We count requests, routing calculations and navigation events such as
+                      guidance starts and reroutes. We record whether requests succeeded, the
+                      AI model, service tier and amount of AI processing used. When available,
+                      we also record the phone platform and whether the app is a development or release
+                      build. These records exclude names, addresses, coordinates, route identifiers,
+                      manifest contents, AI prompts and responses.
+                    </p>
+                    <p className="mt-3">
+                      We normally delete duplicate-prevention keys after 30 days and daily totals
+                      after 90 days, or sooner if you delete your account. When offline, the app
+                      may keep pending counts on your device. It drops entries older than 29 days
+                      the next time it checks that account’s queue.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-stone-950">
                       Navigation acknowledgments
                     </h3>
                     <p className="mt-2">
